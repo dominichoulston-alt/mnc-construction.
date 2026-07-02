@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   MNC Construction — Tailwind v4 CSS-first configuration
+   All theme tokens defined here via @theme. tailwind.config.ts is not used.
+───────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* ── Fonts ──────────────────────────────────────────────────── */
+  --font-sans:    var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+
+  /* ── Brand colours ──────────────────────────────────────────── */
+  --color-teal:         #2A9D8F;
+  --color-teal-dark:    #1F7268;
+  --color-teal-light:   #3BBDAD;
+
+  /* ── Semantic / UI colours ──────────────────────────────────── */
+  --color-background:   #ffffff;
+  --color-foreground:   #171717;
+  --color-border:       #e5e5e5;
+  --color-input:        #e5e5e5;
+  --color-ring:         #2A9D8F;
+  --color-muted:        #f5f5f5;
+  --color-muted-foreground: #737373;
+  --color-accent:       #2A9D8F;
+  --color-accent-foreground: #ffffff;
+  --color-primary:      #171717;
+  --color-primary-foreground: #fafafa;
+  --color-secondary:    #f5f5f5;
+  --color-secondary-foreground: #171717;
+  --color-destructive:  #ef4444;
+  --color-card:         #ffffff;
+  --color-card-foreground: #171717;
+  --color-popover:      #ffffff;
+  --color-popover-foreground: #171717;
+
+  /* ── Spacing extras ─────────────────────────────────────────── */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-30: 7.5rem;
+
+  /* ── Border radius ──────────────────────────────────────────── */
+  --radius:    0.375rem;
+  --radius-lg: 0.375rem;
+  --radius-md: 0.25rem;
+  --radius-sm: 0.125rem;
+
+  /* ── Shadows ────────────────────────────────────────────────── */
+  --shadow-card:    0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-card-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+  --shadow-card-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+  --shadow-teal:    0 4px 14px 0 rgb(42 157 143 / 0.25);
+
+  /* ── Font size: display scale ───────────────────────────────── */
+  --text-display-2xl: 4.5rem;
+  --text-display-xl:  3.75rem;
+  --text-display-lg:  3rem;
+  --text-display-md:  2.25rem;
+  --text-display-sm:  1.875rem;
+
+  /* ── Animations ─────────────────────────────────────────────── */
+  --animate-fade-in:        fade-in 0.5s ease-out forwards;
+  --animate-slide-in-right: slide-in-right 0.3s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+  }
+
+  /* ── Breakpoints ────────────────────────────────────────────── */
+  --breakpoint-xs: 480px;
+
+  /* ── Container ──────────────────────────────────────────────── */
+  --container-2xl: 1400px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Base resets & document defaults
+───────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--color-foreground);
+    line-height: 1.2;
+  }
+
+  h1 { font-size: clamp(2rem, 5vw, 3rem); }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+  h3 { font-size: clamp(1.375rem, 3vw, 1.875rem); }
+  h4 { font-size: clamp(1.125rem, 2.5vw, 1.5rem); }
+
+  p {
+    color: var(--color-muted-foreground);
+    line-height: 1.75;
+  }
+
+  a {
+    transition: color 0.2s;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utility classes — site-specific repeating patterns
+───────────────────────────────────────────────────────────────────────────── */
+@layer components {
+
+  .section-padding {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+  }
+
+  .section-grey {
+    background-color: #F5F5F5;
+  }
+
+  /* Teal accent rule — the brand's signature structural element */
+  .teal-rule {
+    display: block;
+    width: 3rem;
+    height: 3px;
+    background-color: var(--color-teal);
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+  }
+
+  /* Section eyebrow label */
+  .eyebrow {
+    color: var(--color-teal);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  /* Primary teal CTA button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--color-teal);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    box-shadow: var(--shadow-teal);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-teal-dark);
+    box-shadow: var(--shadow-card-lg);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Outlined secondary button */
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--color-foreground);
+    color: var(--color-foreground);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-foreground);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline:active {
+    transform: translateY(0);
+  }
+
+  /* Card base */
+  .card-base {
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .card-base:hover {
+    box-shadow: var(--shadow-card-md);
+    transform: translateY(-2px);
+  }
+
+  /* Phone number link */
+  .phone-link {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-foreground);
+    transition: color 0.2s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .phone-link:hover {
+    color: var(--color-teal);
+  }
+
+  /* Body copy */
+  .body-copy {
+    font-size: 1rem;
+    color: var(--color-muted-foreground);
+    line-height: 1.75;
+    max-width: 65ch;
+  }
+
+  /* Trust badge */
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+
+  /* Container util */
+  .container {
+    width: 100%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .container { padding-left: 2rem; padding-right: 2rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .container { padding-left: 4rem; padding-right: 4rem; }
+  }
+
+  @media (min-width: 1280px) {
+    .container { padding-left: 5rem; padding-right: 5rem; }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Reduced motion
+───────────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Selection colour */
+::selection {
+  background-color: #2A9D8F;
+  color: #ffffff;
+}
